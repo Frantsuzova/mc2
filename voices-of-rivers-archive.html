@@ -296,6 +296,91 @@ html{scroll-padding-top:76px}
 .method-arrow-svg{display:block;flex:none;width:19px;height:19px;overflow:visible;transform:none}
 .method-link:hover .method-arrow-svg{transform:translate(1px,-1px);transition:transform .18s ease}
 @media(prefers-reduced-motion:reduce){.method-link:hover .method-arrow-svg{transform:none}}
+
+/* v17: independent responsive layouts for tablets and phones.
+   The desktop 3D cube is unchanged above 1100px. */
+@media (min-width:721px) and (max-width:1100px){
+  .cube-stage{display:none!important}
+  .exhibit .chapters{pointer-events:auto!important}
+  .chapter,.chapter.is-reading{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,.93fr)!important;
+    align-items:center!important;
+    column-gap:clamp(22px,4vw,42px)!important;
+    min-height:clamp(610px,84vh,820px)!important;
+    height:auto!important;
+    padding:60px clamp(25px,5vw,60px)!important;
+    border-bottom:1px solid var(--line)!important;
+    pointer-events:auto!important;
+  }
+  .chapter .mobile-scene-photo{
+    display:flex!important;
+    grid-column:2!important;grid-row:1!important;
+    align-items:center!important;justify-content:center!important;
+    width:100%!important;max-width:420px!important;
+    aspect-ratio:1 / 1!important;
+    min-width:0!important;height:auto!important;
+    box-sizing:border-box!important;
+    margin:0!important;padding:28px 26px 22px!important;
+    position:relative!important;
+    background:#eae7e0!important;border:1px solid #dcd7ce!important;
+    overflow:visible!important;
+  }
+  .chapter .mobile-scene-photo img{
+    width:100%!important;height:auto!important;aspect-ratio:1 / 1!important;
+    min-width:0!important;min-height:0!important;
+    object-fit:contain!important;
+    box-sizing:border-box!important;
+    border:7px solid #c1aa89!important;padding:11px!important;
+    background:#faf9f6!important;
+    display:block!important;
+  }
+  .chapter .info,.chapter.is-reading .info{
+    grid-column:1!important;grid-row:1!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    margin:0!important;padding:0!important;
+    background:none!important;
+  }
+  .chapter h3{font-size:clamp(33px,4.8vw,55px)!important;line-height:.98!important;overflow-wrap:break-word}
+  .chapter .player{max-width:100%!important}
+  .chapter .full-text{max-height:none!important;overflow:visible!important}
+  .mobile-photo-label{
+    position:absolute!important;top:9px!important;left:14px!important;
+    color:var(--green)!important;font:10px 'Courier New',monospace!important;
+    letter-spacing:.12em!important;
+  }
+  .hud,.dots{display:none!important;visibility:hidden!important}
+  .archive-head{padding-bottom:5px!important}
+}
+@media (max-width:720px){
+  /* Preserve the *whole* image mat and square photo, including its lower edge. */
+  .chapter .mobile-scene-photo{
+    width:min(100%,410px)!important;
+    height:auto!important;
+    aspect-ratio:1 / 1!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box!important;
+    padding:28px 26px 22px!important;
+    overflow:visible!important;
+    flex:0 0 auto!important;
+  }
+  .chapter .mobile-scene-photo img{
+    display:block!important;
+    flex:none!important;
+    box-sizing:border-box!important;
+    width:100%!important;height:auto!important;
+    aspect-ratio:1 / 1!important;
+    min-height:0!important;
+    object-fit:contain!important;
+    border:7px solid #c1aa89!important;
+    padding:10px!important;
+    background:#faf9f6!important;
+    box-shadow:none!important;
+  }
+  /* A phone can have a 360px viewport and still display the full picture. */
+  .chapter,.chapter.is-reading{overflow:visible!important}
+  .chapter .info{min-width:0!important}
+}
 </style></head><body>
 <header class="top"><div class="header-identity"><a aria-label="Перейти на главную страницу проекта «Голоса рек»" href="voices-of-rivers.html" id="top-brand" title="На главную страницу проекта"><canvas id="brand-river" class="brand-boat" width="160" height="64" aria-hidden="true"></canvas><span class="brand-wordmark"><span class="brand-name"></span><span class="brand-subline">2026</span></span></a><div class="languages"><button class="active" data-lang="ru">RU</button><button data-lang="sr">SR</button><button data-lang="en">EN</button></div></div><div aria-label="Организации и партнёры проекта" class="header-partners"><img alt="C² Command" loading="eager" src="assets/c2.png"/><img alt="Санкт-Петербургский союз художников" loading="eager" src="assets/artists.png"/><img alt="ALAS — Ассоциация прикладной лингвистики Сербии" loading="eager" src="assets/alas.png"/></div></header>
 <main><section class="opening" id="opening"><div class="origin"><div><blockquote aria-label="Цитата жителя Ковина" data-i="lead"></blockquote><div class="by mono" data-i="by"></div></div></div><div class="prose"><p data-i="p1"></p><p data-i="p2"></p><p data-i="p3"></p><p data-i="p4"></p></div><div class="method-title" data-i="methodlabel">ART &amp; SCIENCE / VOICES OF RIVERS</div><div class="method"><article data-target="#photography"><span class="num" data-en="01 / PHOTOGRAPHY" data-ru="01 / ФОТОГРАФИЯ" data-sr="01 / FOTOGRAFIJA">01 / ФОТОГРАФИЯ</span><h3 data-i="photoh"></h3><p data-i="photo"></p><a aria-label="Перейти к разделу" class="method-link" href="#photography"><svg class="method-arrow-svg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article data-target="#videoart"><span class="num" data-en="02 / VIDEO ART" data-ru="02 / ВИДЕОАРТ" data-sr="02 / VIDEO-ART">02 / ВИДЕОАРТ</span><h3 data-i="videoh"></h3><p data-i="video"></p><a aria-label="Перейти к разделу" class="method-link" href="#videoart"><svg class="method-arrow-svg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article data-target="#stories"><span class="num" data-en="03 / STORIES" data-ru="03 / ИСТОРИИ" data-sr="03 / PRIČE">03 / ИСТОРИИ</span><h3 data-i="storiesh"></h3><p data-i="stories"></p><a aria-label="Перейти к разделу" class="method-link" href="#stories"><svg class="method-arrow-svg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article data-target="#archive"><span class="num" data-en="04 / SOUND" data-ru="04 / ЗВУК" data-sr="04 / ZVUK">04 / ЗВУК</span><h3 data-i="soundh"></h3><p data-i="sound"></p><a aria-label="Перейти к разделу" class="method-link" href="#archive"><svg class="method-arrow-svg" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div><a class="start" data-i="go" href="#archive"></a></section>
