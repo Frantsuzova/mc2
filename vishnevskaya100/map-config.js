@@ -1,0 +1,1 @@
+window.PROMENADE_YMAP_KEY = "66b51c8f-633b-4f1c-a468-2b3422ce98cc";
