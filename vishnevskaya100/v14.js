@@ -1,2 +1,0 @@
-(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];const imgs=qa('.maya-strip img');let idx=0;function slide(){imgs.forEach((im,i)=>im.hidden=i!==idx);q('.maya-count').textContent=`${String(idx+1).padStart(2,'0')} / ${String(imgs.length).padStart(2,'0')}`;}qa('[data-maya]').forEach(b=>b.onclick=()=>{idx=(idx+Number(b.dataset.maya)+imgs.length)%imgs.length;slide()});slide();
-})();
