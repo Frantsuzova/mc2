@@ -688,3 +688,30 @@ body > :not(#print-edition){display:none!important}
 .samarin-diptych .samarin-diptych-caption{margin-top:20px;opacity:.85}
 @media(max-width:600px){.samarin-diptych{padding:0 20px;margin:32px auto}.samarin-diptych-grid{grid-template-columns:1fr;gap:24px}.samarin-diptych .samarin-print .surface{max-width:100%}.samarin-diptych .samarin-diptych-caption{margin-top:16px}}
 @media print{#print-edition .p-samarin-diptych{break-inside:avoid}#print-edition .p-samarin-grid{display:grid!important;grid-template-columns:0.86fr 1.31fr;gap:4mm;align-items:start}#print-edition .p-samarin-grid figure{margin:2mm 0!important;min-width:0}#print-edition .p-samarin-grid img{width:100%!important;height:auto!important;max-height:85mm!important;object-fit:contain!important}#print-edition .p-samarin-diptych>p{font:8.5pt/1.35 Arial,sans-serif!important;color:#555!important}}
+
+/* v25: a closed zero-width drawer must not set the fallback row height. */
+.map-stage.drawer-shut .stops{min-height:0;max-height:0}
+#city-map.editorial-map:has(#map-status:not([hidden])){height:auto!important;min-height:0!important}
+#city-map #map-status:not([hidden]){position:relative;inset:auto;min-height:250px;box-sizing:border-box}
+@media(max-width:720px){#city-map #map-status:not([hidden]){min-height:250px}}
+
+/* v26 — one centered vector glyph per playback control, including iOS. */
+.audio .play, .film-controls .film-play {
+  -webkit-appearance:none; appearance:none; position:relative;
+  display:grid!important; place-items:center!important;
+  padding:0!important; line-height:1!important; box-sizing:border-box;
+  flex-shrink:0; color:inherit; -webkit-tap-highlight-color:transparent;
+}
+.audio .play::before, .audio .play::after,
+.film-controls .film-play::before, .film-controls .film-play::after {content:none!important;display:none!important}
+.audio .play .media-glyph, .film-controls .film-play .media-glyph {
+  display:block!important; width:24px!important; height:24px!important;
+  position:absolute!important; top:50%!important; left:50%!important;
+  transform:translate(-50%,-50%)!important; margin:0!important;
+  fill:currentColor; stroke:none; pointer-events:none;
+}
+.film-controls .film-play .media-glyph {width:20px!important;height:20px!important}
+.media-glyph .media-glyph-pause{display:none}
+[data-playing="true"] > .media-glyph .media-glyph-play{display:none}
+[data-playing="true"] > .media-glyph .media-glyph-pause{display:inline}
+.audio .play:focus-visible, .film-controls .film-play:focus-visible {outline:2px solid #d6b17c;outline-offset:3px}
